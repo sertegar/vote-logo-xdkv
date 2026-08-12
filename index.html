@@ -136,18 +136,6 @@
     line-height: 1.6;
   }
 
-  .status-banner {
-    max-width: 560px;
-    margin: 22px auto 0;
-    text-align: center;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    display: none;
-  }
-  .status-banner.show { display: block; }
-  .status-banner strong { color: var(--red-dark); }
-
   .grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -181,8 +169,6 @@
     .ballot-title h1 { font-size: clamp(28px, 9vw, 40px); }
     .ballot-title p { font-size: 13.5px; padding: 0 6px; }
 
-    .status-banner { padding: 0 8px; font-size: 12px; }
-
     .grid { gap: 16px; margin-top: 28px; }
 
     .logo-frame { min-height: 190px; padding: 18px; }
@@ -192,8 +178,6 @@
     .designer-name { font-size: 17px; }
 
     .philosophy-toggle { padding: 8px 0; font-size: 12px; }
-
-    .vote-btn { min-height: 48px; padding: 13px 16px; font-size: 12px; }
   }
 
   @media (max-width: 380px) {
@@ -349,66 +333,6 @@
   .cf-name { font-size: 12.5px; font-weight: 600; }
   .cf-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
 
-  .vote-btn {
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 12px 16px;
-    border: 1.5px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .vote-btn:hover:not(:disabled) {
-    background: var(--red);
-    border-color: var(--red);
-  }
-  .vote-btn:disabled {
-    cursor: default;
-    opacity: 0.55;
-  }
-  .vote-btn.is-selected {
-    background: var(--red);
-    border-color: var(--red);
-  }
-  .vote-check { font-size: 13px; }
-
-  .result-row {
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 2px;
-  }
-  .result-row.show { display: flex; }
-  .result-bar-track {
-    height: 8px;
-    background: var(--paper);
-    border: 1px solid var(--paper-line);
-    overflow: hidden;
-  }
-  .result-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--yellow);
-    transition: width .5s cubic-bezier(.4,0,.2,1);
-  }
-  .result-row[data-id].winner .result-bar-fill { background: var(--red); }
-  .result-meta {
-    display: flex;
-    justify-content: space-between;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-soft);
-  }
-
   footer {
     margin-top: 60px;
     text-align: center;
@@ -418,22 +342,6 @@
     color: var(--ink-soft);
     text-transform: uppercase;
   }
-
-  .error-toast {
-    position: fixed;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%) translateY(120%);
-    background: var(--ink);
-    color: var(--paper);
-    padding: 10px 18px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    border: 1.5px solid var(--red);
-    z-index: 60;
-    transition: transform .25s ease;
-  }
-  .error-toast.show { transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -450,19 +358,17 @@
       <img src="data:image/png;base64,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" alt="Logo Resmi Jurusan DKV" />
       <div class="brand-text">
         <span class="eyebrow">Jurusan Desain Komunikasi Visual</span>
-        <span class="title">Program Voting Logo Kelas</span>
+        <span class="title">Kandidat Logo Kelas</span>
       </div>
     </div>
     <div class="stamp">Resmi &middot; DKV</div>
   </header>
 
   <div class="ballot-title">
-    <span class="eyebrow">Lembar Voting &middot; Kelas X DKV</span>
-    <h1>Pilih Logo Kelas Terbaik</h1>
-    <p>Empat rancangan logo diajukan oleh siswa Kelas X DKV, lengkap dengan filosofi bentuk dan warnanya. Baca filosofi tiap logo, lalu berikan satu suara untuk yang menurutmu paling merepresentasikan kelas.</p>
+    <span class="eyebrow">Kandidat Logo &middot; Kelas X DKV</span>
+    <h1>Empat Usulan Logo Kelas</h1>
+    <p>Empat rancangan logo diajukan oleh siswa Kelas X DKV, lengkap dengan filosofi bentuk dan warnanya. Baca filosofi tiap logo sebelum menuliskan pilihanmu di kertas suara.</p>
   </div>
-
-  <div class="status-banner" id="statusBanner"></div>
 
   <div class="grid">
     
@@ -494,14 +400,6 @@
 <div class="cf-row"><span class="cf-swatch" style="background:#2E9E4F"></span><div class="cf-text"><span class="cf-name">Hijau</span><span class="cf-desc">Pertumbuhan, keseimbangan, kesegaran — memunculkan ide-ide segar dengan dampak positif bagi publik.</span></div></div>
           </div>
         </div>
-        <button class="vote-btn" type="button" data-id="maulida">
-          <span class="vote-btn-label">Pilih Logo Ini</span>
-          <span class="vote-check" aria-hidden="true">&#10003;</span>
-        </button>
-        <div class="result-row" data-id="maulida">
-          <div class="result-bar-track"><div class="result-bar-fill"></div></div>
-          <div class="result-meta"><span class="result-pct">0%</span><span class="result-count">0 suara</span></div>
-        </div>
       </div>
     </article>
 
@@ -532,14 +430,6 @@
 <div class="cf-row"><span class="cf-swatch" style="background:#FFFFFF"></span><div class="cf-text"><span class="cf-name">Putih</span><span class="cf-desc">Kemurnian ide, kebersihan, kesederhanaan, dan ruang kosong yang siap diisi karya-karya inovatif.</span></div></div>
           </div>
         </div>
-        <button class="vote-btn" type="button" data-id="rifqi">
-          <span class="vote-btn-label">Pilih Logo Ini</span>
-          <span class="vote-check" aria-hidden="true">&#10003;</span>
-        </button>
-        <div class="result-row" data-id="rifqi">
-          <div class="result-bar-track"><div class="result-bar-fill"></div></div>
-          <div class="result-meta"><span class="result-pct">0%</span><span class="result-count">0 suara</span></div>
-        </div>
       </div>
     </article>
 
@@ -568,14 +458,6 @@
             <p class="phil-label">Segi Warna</p>
             <div class="cf-row"><span class="cf-swatch" style="background:#2D4FE0"></span><div class="cf-text"><span class="cf-name">Biru</span><span class="cf-desc">Ketenangan dan kedamaian — seni selalu dibuat dengan penuh ketenangan tanpa terburu-buru oleh waktu.</span></div></div>
           </div>
-        </div>
-        <button class="vote-btn" type="button" data-id="rizqi">
-          <span class="vote-btn-label">Pilih Logo Ini</span>
-          <span class="vote-check" aria-hidden="true">&#10003;</span>
-        </button>
-        <div class="result-row" data-id="rizqi">
-          <div class="result-bar-track"><div class="result-bar-fill"></div></div>
-          <div class="result-meta"><span class="result-pct">0%</span><span class="result-count">0 suara</span></div>
         </div>
       </div>
     </article>
@@ -607,158 +489,15 @@
 <div class="cf-row"><span class="cf-swatch" style="background:#0A0A0A"></span><div class="cf-text"><span class="cf-name">Hitam</span><span class="cf-desc">Kedalaman, fondasi, ruang, dan profesional — mewakili latar belakang dan riset yang kuat.</span></div></div>
           </div>
         </div>
-        <button class="vote-btn" type="button" data-id="bianca">
-          <span class="vote-btn-label">Pilih Logo Ini</span>
-          <span class="vote-check" aria-hidden="true">&#10003;</span>
-        </button>
-        <div class="result-row" data-id="bianca">
-          <div class="result-bar-track"><div class="result-bar-fill"></div></div>
-          <div class="result-meta"><span class="result-pct">0%</span><span class="result-count">0 suara</span></div>
-        </div>
       </div>
     </article>
   </div>
 
-  <footer>Voting Logo Kelas X &middot; Jurusan DKV</footer>
+  <footer>Kandidat Logo Kelas X &middot; Jurusan DKV</footer>
 </div>
-
-<div class="error-toast" id="errorToast"></div>
 
 <script>
 (function() {
-  var CANDIDATES = ['maulida', 'rifqi', 'rizqi', 'bianca'];
-  var NAMES = {'maulida': 'Maulida', 'rifqi': 'Rifqi', 'rizqi': 'Rizqi', 'bianca': 'Bianca'};
-  var VOTES_KEY = 'logo_votes_counts';
-  var VOTED_KEY = 'has_voted_choice';
-
-  var votedChoice = null;
-  var voteCounts = {};
-  CANDIDATES.forEach(function(id) { voteCounts[id] = 0; });
-
-  function showError(msg) {
-    var toast = document.getElementById('errorToast');
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(function() { toast.classList.remove('show'); }, 3200);
-  }
-
-  function totalVotes() {
-    return CANDIDATES.reduce(function(sum, id) { return sum + (voteCounts[id] || 0); }, 0);
-  }
-
-  function renderResults() {
-    var total = totalVotes();
-    var maxVotes = Math.max.apply(null, CANDIDATES.map(function(id) { return voteCounts[id] || 0; }));
-    CANDIDATES.forEach(function(id) {
-      var row = document.querySelector('.result-row[data-id="' + id + '"]');
-      var fill = row.querySelector('.result-bar-fill');
-      var pctEl = row.querySelector('.result-pct');
-      var countEl = row.querySelector('.result-count');
-      var count = voteCounts[id] || 0;
-      var pct = total > 0 ? Math.round((count / total) * 100) : 0;
-      fill.style.width = pct + '%';
-      pctEl.textContent = pct + '%';
-      countEl.textContent = count + ' suara';
-      row.classList.toggle('winner', total > 0 && count === maxVotes && maxVotes > 0);
-    });
-  }
-
-  function showResultsUI() {
-    document.querySelectorAll('.result-row').forEach(function(row) {
-      row.classList.add('show');
-    });
-    document.querySelectorAll('.vote-btn').forEach(function(btn) {
-      var id = btn.getAttribute('data-id');
-      btn.disabled = true;
-      var label = btn.querySelector('.vote-btn-label');
-      if (id === votedChoice) {
-        btn.classList.add('is-selected');
-        label.textContent = 'Suaramu';
-        btn.closest('.ballot-card').classList.add('selected');
-      } else {
-        label.textContent = 'Sudah Voting';
-      }
-    });
-    var banner = document.getElementById('statusBanner');
-    banner.innerHTML = 'Kamu memilih <strong>' + (NAMES[votedChoice] || votedChoice) + '</strong>. Terima kasih sudah voting — hasil di bawah diperbarui langsung.';
-    banner.classList.add('show');
-    renderResults();
-  }
-
-  async function loadState() {
-    try {
-      var sharedResult = await window.storage.get(VOTES_KEY, true);
-      if (sharedResult && sharedResult.value) {
-        var parsed = JSON.parse(sharedResult.value);
-        CANDIDATES.forEach(function(id) {
-          voteCounts[id] = typeof parsed[id] === 'number' ? parsed[id] : 0;
-        });
-      }
-    } catch (e) {
-      // no votes yet, keep zeros
-    }
-
-    try {
-      var personalResult = await window.storage.get(VOTED_KEY, false);
-      if (personalResult && personalResult.value) {
-        votedChoice = personalResult.value;
-      }
-    } catch (e) {
-      // hasn't voted yet
-    }
-
-    if (votedChoice) {
-      showResultsUI();
-    }
-  }
-
-  async function castVote(id) {
-    if (votedChoice) return;
-    var btn = document.querySelector('.vote-btn[data-id="' + id + '"]');
-    if (btn) btn.disabled = true;
-
-    try {
-      // re-check personal vote state to avoid double-voting from a stale page
-      var check = null;
-      try { check = await window.storage.get(VOTED_KEY, false); } catch (e) { check = null; }
-      if (check && check.value) {
-        votedChoice = check.value;
-        showResultsUI();
-        return;
-      }
-
-      var current = {};
-      CANDIDATES.forEach(function(cid) { current[cid] = voteCounts[cid] || 0; });
-      try {
-        var latestShared = await window.storage.get(VOTES_KEY, true);
-        if (latestShared && latestShared.value) {
-          var parsedLatest = JSON.parse(latestShared.value);
-          CANDIDATES.forEach(function(cid) {
-            current[cid] = typeof parsedLatest[cid] === 'number' ? parsedLatest[cid] : current[cid];
-          });
-        }
-      } catch (e) { /* keep local counts */ }
-
-      current[id] = (current[id] || 0) + 1;
-
-      var setResult = await window.storage.set(VOTES_KEY, JSON.stringify(current), true);
-      if (!setResult) {
-        throw new Error('Gagal menyimpan suara');
-      }
-      voteCounts = current;
-
-      var personalSet = await window.storage.set(VOTED_KEY, id, false);
-      if (!personalSet) {
-        throw new Error('Gagal menyimpan status voting');
-      }
-      votedChoice = id;
-      showResultsUI();
-    } catch (err) {
-      showError('Voting gagal disimpan. Coba lagi.');
-      if (btn) btn.disabled = false;
-    }
-  }
-
   document.querySelectorAll('.philosophy-toggle').forEach(function(toggle) {
     toggle.addEventListener('click', function() {
       var card = toggle.closest('.ballot-card');
@@ -766,14 +505,6 @@
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   });
-
-  document.querySelectorAll('.vote-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      castVote(btn.getAttribute('data-id'));
-    });
-  });
-
-  loadState();
 })();
 </script>
 
